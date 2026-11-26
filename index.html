@@ -122,121 +122,9 @@
     .hidden {
       display: none !important;
     }
-
-    body {
-      background: #f5f7f6;
-      color: #18332e;
-    }
-    main {
-      max-width: 760px;
-      padding: 24px 16px 100px;
-    }
-    h1 {
-      font-size: 26px;
-    }
-    section,
-    .card {
-      border: 1px solid #e3eae6;
-      box-shadow: 0 3px 12px #18332e06;
-    }
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      margin: 0;
-      background: white;
-      border-top: 1px solid #e3eae6;
-      display: flex;
-      justify-content: center;
-      flex-wrap: nowrap;
-      padding: 8px 4px max(8px, env(safe-area-inset-bottom));
-      z-index: 10;
-    }
-    nav button {
-      flex: 1;
-      max-width: 145px;
-      background: white;
-      font-size: 12px;
-      padding: 12px 3px;
-    }
-    nav button.active {
-      background: #e0f0e8;
-      color: #175b52;
-    }
-    #summary .card:first-child {
-      background: #175b52;
-      color: white;
-      grid-column: 1/-1;
-    }
-    #summary .card:first-child small {
-      color: #d5eee4;
-    }
-    #summary .card {
-      margin: 0;
-    }
-    #summary {
-      margin: 18px 0;
-    }
-    #auth.connected {
-      padding: 8px 0;
-      background: none;
-      border: 0;
-      box-shadow: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    #auth.connected h2 {
-      display: none;
-    }
-    #auth.connected p {
-      font-size: 12px;
-      margin: 0;
-    }
-    button {
-      min-height: 42px;
-    }
-    button.del {
-      min-height: 32px;
-    }
-    #tx button[type="submit"],
-    #tx > button {
-      width: 100%;
-    }
-    .bar {
-      height: 9px;
-      background: #e5ece8;
-      border-radius: 8px;
-      overflow: hidden;
-      margin: 6px 0 15px;
-    }
-    .bar span {
-      display: block;
-      height: 100%;
-      background: #36866c;
-    }
-    #history .entry {
-      flex-wrap: wrap;
-    }
-    @media (max-width: 480px) {
-      .num {
-        font-size: 20px;
-      }
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      #auth .grid {
-        grid-template-columns: 1fr;
-      }
-      .entry .row {
-        gap: 4px;
-      }
-      main {
-        padding-top: 16px;
-      }
-    }
-  </style>
+  
+body{background:#f5f7f6;color:#18332e}main{max-width:760px;padding:24px 16px 100px}h1{font-size:26px}section,.card{border:1px solid #e3eae6;box-shadow:0 3px 12px #18332e06}nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:white;border-top:1px solid #e3eae6;display:flex;justify-content:center;flex-wrap:nowrap;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:10}nav button{flex:1;max-width:145px;background:white;font-size:12px;padding:12px 3px}nav button.active{background:#e0f0e8;color:#175b52}#summary .card:first-child{background:#175b52;color:white;grid-column:1/-1}#summary .card:first-child small{color:#d5eee4}#summary .card{margin:0}#summary{margin:18px 0}#auth.connected{padding:8px 0;background:none;border:0;box-shadow:none;display:flex;align-items:center;justify-content:space-between}#auth.connected h2{display:none}#auth.connected p{font-size:12px;margin:0}button{min-height:42px}button.del{min-height:32px}#tx button[type=submit],#tx>button{width:100%}.bar{height:9px;background:#e5ece8;border-radius:8px;overflow:hidden;margin:6px 0 15px}.bar span{display:block;height:100%;background:#36866c}#history .entry{flex-wrap:wrap} @media(max-width:480px){.num{font-size:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#auth .grid{grid-template-columns:1fr}.entry .row{gap:4px}main{padding-top:16px}}
+</style>
   <main>
     <h1>Finance AI</h1>
     <small>Quản lý tiền cá nhân · Đồng bộ Supabase</small>
@@ -271,24 +159,9 @@
           <div id="recent"></div>
         </section>
       </div>
-      <div id="ledger" class="hidden">
-        <section>
-          <h2>Lịch sử giao dịch</h2>
-          <input id="search" placeholder="Tìm danh mục hoặc ghi chú" />
-          <p><input id="historyMonth" type="month" /></p>
-          <div id="history"></div>
-        </section>
-      </div>
-      <div id="reports" class="hidden">
-        <section>
-          <h2>Báo cáo tháng</h2>
-          <input id="reportMonth" type="month" />
-          <div id="reportTotals" class="grid"></div>
-          <div id="breakdown"></div>
-          <button id="reportCopy">Sao chép báo cáo AI</button>
-        </section>
-      </div>
-      <div id="transactions" class="hidden">
+      <div id="ledger" class="hidden"><section><h2>Lịch sử giao dịch</h2><input id="search" placeholder="Tìm danh mục hoặc ghi chú"><p><input id="historyMonth" type="month"></p><div id="history"></div></section></div>
+<div id="reports" class="hidden"><section><h2>Báo cáo tháng</h2><input id="reportMonth" type="month"><div id="reportTotals" class="grid"></div><div id="breakdown"></div><button id="reportCopy">Sao chép báo cáo AI</button></section></div>
+<div id="transactions" class="hidden">
         <section>
           <h2 id="txTitle">Ghi giao dịch</h2>
           <form id="tx">
@@ -321,23 +194,13 @@
               </div>
             </div>
             <p><input name="note" placeholder="Ghi chú" /></p>
-            <button type="submit">Lưu giao dịch</button
-            ><button type="button" class="secondary" id="cancelEdit" hidden>
-              Hủy sửa
-            </button>
+            <button type="submit">Lưu giao dịch</button><button type="button" class="secondary" id="cancelEdit" hidden>Hủy sửa</button>
           </form>
         </section>
       </div>
       <div id="assets" class="hidden">
         <section>
-          <h2>Tài sản</h2>
-          <div class="row">
-            <button class="secondary" onclick="tab('debts')">Khoản nợ</button
-            ><button class="secondary" onclick="tab('simulate')">
-              Mô phỏng mua sắm</button
-            ><button class="secondary" onclick="tab('backup')">Sao lưu</button>
-          </div>
-          <h2>Số dư ban đầu và tiết kiệm</h2>
+          <h2>Tài sản</h2><div class="row"><button class="secondary" onclick="tab('debts')">Khoản nợ</button><button class="secondary" onclick="tab('simulate')">Mô phỏng mua sắm</button><button class="secondary" onclick="tab('backup')">Sao lưu</button></div><h2>Số dư ban đầu và tiết kiệm</h2>
           <p>
             <small
               >Nhập số dư tiền chi tiêu tại thời điểm bắt đầu ghi giao dịch.
@@ -363,11 +226,10 @@
                 ><input name="reserve" type="number" min="0" required />
               </div>
             </div>
-            <p><button>Lưu số dư</button></p>
+            <label>Ngày nhận tiền tiết kiệm (không bắt buộc)</label><input name="maturity" type="date" /><p><button>Lưu số dư</button></p>
           </form>
           <small
-            >Khi rút tiết kiệm để chi tiêu, cập nhật số dư tiết kiệm và tăng
-            tiền chi tiêu ban đầu tương ứng để tránh tính hai lần.</small
+            >Đến ngày đã đặt, ứng dụng tự chuyển gốc và lãi vào tiền chính khi mở web. Chỉ đặt ngày nếu chắc chắn tiền sẽ được nhận. Đây là ghi sổ, không phải chuyển tiền ngân hàng.</small
           >
         </section>
       </div>
@@ -399,8 +261,7 @@
           ><input id="price" type="number" min="0" value="291750" />
           <div id="result"></div>
           <small
-            >Giả định toàn bộ lãi có thể rút, trừ tất cả nợ chưa trả và dự phòng
-            đã khai báo. Không dự đoán thu nhập tương lai.</small
+            >So sánh tiền hiện có và tiền dự kiến sau khi nhận tiết kiệm, đã trừ nợ và dự phòng.</small
           >
         </section>
       </div>
@@ -453,6 +314,7 @@
       principal: 0,
       interest: 0,
       reserve: 0,
+      maturity: "",
       tx: [],
       debts: [],
     });
@@ -462,25 +324,17 @@
       revision = 0,
       busy = false;
     const tabs = {
-      home: "Trang chủ",
-      ledger: "Lịch sử",
-      transactions: "+ Ghi chép",
-      reports: "Báo cáo",
-      assets: "Tài sản",
-      debts: "Khoản nợ",
-      simulate: "Mua sắm",
-      backup: "Dữ liệu",
+      home: "Trang chủ", ledger: "Lịch sử", transactions: "+ Ghi chép", reports: "Báo cáo", assets: "Tài sản", debts: "Khoản nợ", simulate: "Mua sắm", backup: "Dữ liệu",
     };
     let active = "home";
     function tab(k) {
       active = k;
       $("summary").classList.toggle("hidden", k !== "home");
-      window.scrollTo(0, 0);
+      window.scrollTo(0,0);
       Object.keys(tabs).forEach((t) =>
         $(t).classList.toggle("hidden", t !== k),
       );
-      $("nav").innerHTML = Object.entries(tabs)
-        .slice(0, 5)
+      $("nav").innerHTML = Object.entries(tabs).slice(0,5)
         .map(
           ([t, n]) =>
             `<button class="${t === k ? "active" : ""}" onclick="tab('${t}')">${n}</button>`,
@@ -527,18 +381,18 @@
             0,
           ),
         debt = state.debts.reduce((s, t) => s + t.amount, 0);
-      return { cash, debt, free: cash + state.interest - debt - state.reserve };
+      return { cash, debt, free: cash - debt - state.reserve, projected: cash + state.principal + state.interest - debt - state.reserve };
     }
     function tile(label, n) {
       return `<div class="card"><small>${label}</small><div class="num ${n < 0 ? "negative" : ""}">${fmt(n)}</div></div>`;
     }
     function render() {
-      let { cash, debt, free } = totals();
+      let { cash, debt, free, projected } = totals();
       $("summary").innerHTML =
         tile("Tiền chi tiêu", cash) +
         tile("Tiết kiệm gốc + lãi", state.principal + state.interest) +
         tile("Nợ chưa trả", debt) +
-        tile("Khả dụng (không tính gốc)", free);
+        tile("Khả dụng hiện tại", free) + tile("Tổng tài sản", cash + state.principal + state.interest) + tile("Còn lại sau khi nhận tiết kiệm và trả nợ", projected);
       let tx = state.tx.filter((t) => t.date.startsWith($("month").value));
       $("monthly").innerHTML =
         tile(
@@ -549,59 +403,26 @@
           "Chi",
           tx.filter((t) => t.type === "out").reduce((s, t) => s + t.amount, 0),
         );
-      const sorted = (list) =>
-        list.slice().sort((a, b) => b.date.localeCompare(a.date));
-      const entries = (list, actions) =>
-        sorted(list)
-          .map(
-            (t) =>
-              `<div class="entry"><div><b>${esc(t.category)}</b><br><small>${esc(t.date)} · ${esc(t.note || "")}</small></div><div class="row"><b class="${t.type === "in" ? "positive" : "negative"}">${t.type === "in" ? "+" : "−"}${fmt(t.amount)}</b>${actions ? `<button class="secondary" onclick="editTx('${esc(t.id)}')">Sửa</button><button class="del" onclick="removeTx('${esc(t.id)}')">Xóa</button>` : ""}</div></div>`,
-          )
-          .join("") || "<p>Chưa có giao dịch.</p>";
-      $("recent").innerHTML = entries(sorted(tx).slice(0, 5), false);
-      const q = $("search").value.toLowerCase();
-      $("history").innerHTML = entries(
-        state.tx.filter(
-          (t) =>
-            t.date.startsWith($("historyMonth").value) &&
-            `${t.category} ${t.note || ""}`.toLowerCase().includes(q),
-        ),
-        true,
-      );
-      const rt = state.tx.filter((t) =>
-          t.date.startsWith($("reportMonth").value),
-        ),
-        inc = rt
-          .filter((t) => t.type === "in")
-          .reduce((a, t) => a + t.amount, 0),
-        out = rt
-          .filter((t) => t.type === "out")
-          .reduce((a, t) => a + t.amount, 0);
-      $("reportTotals").innerHTML =
-        tile("Thu", inc) + tile("Chi", out) + tile("Chênh lệch", inc - out);
-      const groups = new Map();
-      rt.filter((t) => t.type === "out").forEach((t) =>
-        groups.set(t.category, (groups.get(t.category) || 0) + t.amount),
-      );
-      $("breakdown").innerHTML =
-        [...groups]
-          .sort((a, b) => b[1] - a[1])
-          .map(
-            ([k, v]) =>
-              `<div>${esc(k)} · ${fmt(v)} (${Math.round((v / out) * 100)}%)</div><div class="bar"><span style="width:${(v / out) * 100}%"></span></div>`,
-          )
-          .join("") || "<p>Chưa có chi tiêu.</p>";
+      const sorted = list => list.slice().sort((a,b)=>b.date.localeCompare(a.date));
+      const entries = (list,actions) => sorted(list).map(t=>`<div class="entry"><div><b>${esc(t.category)}</b><br><small>${esc(t.date)} · ${esc(t.note||'')}</small></div><div class="row"><b class="${t.type==='in'?'positive':'negative'}">${t.type==='in'?'+':'−'}${fmt(t.amount)}</b>${actions?`<button class="secondary" onclick="editTx('${esc(t.id)}')">Sửa</button><button class="del" onclick="removeTx('${esc(t.id)}')">Xóa</button>`:''}</div></div>`).join('')||'<p>Chưa có giao dịch.</p>';
+      $("recent").innerHTML=entries(sorted(tx).slice(0,5),false);
+      const q=$("search").value.toLowerCase();
+      $("history").innerHTML=entries(state.tx.filter(t=>t.date.startsWith($("historyMonth").value)&&`${t.category} ${t.note||''}`.toLowerCase().includes(q)),true);
+      const rt=state.tx.filter(t=>t.date.startsWith($("reportMonth").value)), inc=rt.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0), out=rt.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0);
+      $("reportTotals").innerHTML=tile('Thu',inc)+tile('Chi',out)+tile('Chênh lệch',inc-out);
+      const groups=new Map();rt.filter(t=>t.type==='out').forEach(t=>groups.set(t.category,(groups.get(t.category)||0)+t.amount));
+      $("breakdown").innerHTML=[...groups].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div>${esc(k)} · ${fmt(v)} (${Math.round(v/out*100)}%)</div><div class="bar"><span style="width:${v/out*100}%"></span></div>`).join('')||'<p>Chưa có chi tiêu.</p>';
       $("debtlist").innerHTML =
         state.debts
           .map(
             (t) =>
-              `<div class="entry"><div><b>${esc(t.note)}</b><br><small>Hạn: ${esc(t.date)}</small></div><div class="row"><b>${fmt(t.amount)}</b><button onclick="pay('${t.id}')">Đã trả</button><button class="del" onclick="removeDebt('${t.id}')">Xóa</button></div></div>`,
+              `<div class="entry"><div><b>${esc(t.note)}</b><br><small>Hạn: ${esc(t.date)}</small></div><div class="row"><b>Còn ${fmt(t.amount)}</b><button onclick="pay('${t.id}')">Trả nợ</button><button class="del" onclick="removeDebt('${t.id}')">Xóa</button></div></div>`,
           )
           .join("") || "<p>Chưa khai báo khoản nợ.</p>";
-      let price = Math.max(0, Number($("price").value) || 0),
+      let price = Math.max(0, moneyValue($("price").value) || 0),
         left = free - price;
       $("result").innerHTML =
-        `<h2>Còn lại ngoài tiền gốc</h2><div class="num ${left < 0 ? "negative" : "positive"}">${fmt(left)}</div><p>${left < 0 ? "Thiếu " + fmt(-left) + " nếu muốn giữ nguyên tiền gốc." : "Theo dữ liệu đã nhập, khoản mua không cần dùng tiền gốc."}</p>`;
+        `<h2>Còn lại từ tiền hiện có</h2><div class="num ${left < 0 ? "negative" : "positive"}">${fmt(left)}</div><p>${left < 0 ? "Thiếu " + fmt(-left) + " từ tiền hiện có." : "Theo dữ liệu đã nhập, tiền hiện có đủ."}</p><p>Sau khi nhận tiết kiệm và mua: <b>${fmt(projected-price)}</b></p>`;
     }
     function removeTx(id) {
       if (confirm("Xóa giao dịch?")) {
@@ -616,57 +437,35 @@
       }
     }
     function pay(id) {
-      let t = state.debts.find((t) => t.id === id);
-      if (t && confirm("Ghi khoản trả nợ vào chi tiêu hôm nay?")) {
-        state.tx.push({
-          ...t,
-          id: uid(),
-          date: today(),
-          type: "out",
-          category: "Trả nợ",
-        });
-        state.debts = state.debts.filter((d) => d.id !== id);
-        save();
+      const t = state.debts.find(d => d.id === id);
+      if (!t || busy) return;
+      const raw = prompt(`Khoản nợ: ${t.note}\nCòn phải trả: ${fmt(t.amount)}\nNhập số tiền muốn trả (VNĐ):`, fmt(t.amount));
+      if (raw === null) return;
+      const clean = raw.trim().replace(/[.\sđ₫]/g, "");
+      const amount = Number(clean);
+      if (!/^\d+$/.test(clean) || !Number.isSafeInteger(amount) || amount <= 0 || amount > t.amount) {
+        alert('Nhập số nguyên dương không vượt quá số nợ còn lại.');
+        return;
       }
+      state.tx.push({id: uid(), date: today(), type: 'out', category: 'Trả nợ', amount, note: t.note});
+      t.amount -= amount;
+      if (t.amount === 0) state.debts = state.debts.filter(d => d.id !== id);
+      save();
     }
     const uid = () =>
       Date.now().toString(36) + Math.random().toString(36).slice(2);
     function fill() {
       for (let k of ["cash", "principal", "interest", "reserve"])
-        $("settings").elements[k].value = state[k];
+        $("settings").elements[k].value = fmt(state[k]);
+      $("settings").elements.maturity.value = state.maturity || "";
     }
-    let editing = null;
-    function editTx(id) {
-      const t = state.tx.find((t) => t.id === id);
-      if (!t) return;
-      editing = id;
-      const f = $("tx");
-      for (const k of ["type", "amount", "category", "date", "note"]) {
-        if (
-          k === "category" &&
-          ![...f.elements[k].options].some((o) => o.value === t[k])
-        )
-          f.elements[k].add(new Option(t[k], t[k]));
-        f.elements[k].value = t[k] || "";
-      }
-      $("txTitle").textContent = "Sửa giao dịch";
-      $("cancelEdit").hidden = false;
-      tab("transactions");
-    }
-    function resetEdit() {
-      editing = null;
-      $("tx").reset();
-      $("tx").elements.date.value = today();
-      $("txTitle").textContent = "Ghi giao dịch";
-      $("cancelEdit").hidden = true;
-    }
-    $("cancelEdit").onclick = resetEdit;
-    for (const id of ["historyMonth", "reportMonth"]) {
-      $(id).value = today().slice(0, 7);
-      $(id).onchange = render;
-    }
-    $("search").oninput = render;
-    $("reportCopy").onclick = () => $("copy").click();
+    let editing=null;
+    function editTx(id){const t=state.tx.find(t=>t.id===id);if(!t)return;editing=id;const f=$("tx");for(const k of ['type','amount','category','date','note']){if(k==='category'&&![...f.elements[k].options].some(o=>o.value===t[k]))f.elements[k].add(new Option(t[k],t[k]));f.elements[k].value=k==='amount'?fmt(t[k]):t[k]||'';}$("txTitle").textContent='Sửa giao dịch';$("cancelEdit").hidden=false;tab('transactions');}
+    function resetEdit(){editing=null;$("tx").reset();$("tx").elements.date.value=today();$("txTitle").textContent='Ghi giao dịch';$("cancelEdit").hidden=true;}
+    $("cancelEdit").onclick=resetEdit;
+    for(const id of ['historyMonth','reportMonth']){$(id).value=today().slice(0,7);$(id).onchange=render;}
+    $("search").oninput=render;
+    $("reportCopy").onclick=()=>$("copy").click();
     $("month").value = today().slice(0, 7);
     $("month").onchange = render;
     $("price").oninput = render;
@@ -675,15 +474,10 @@
       $(id).onsubmit = (e) => {
         e.preventDefault();
         let d = Object.fromEntries(new FormData(e.target));
-        d.amount = Number(d.amount);
+        d.amount = moneyValue(d.amount);
+        if (!Number.isSafeInteger(d.amount) || d.amount <= 0) return alert("Số tiền không hợp lệ");
         d.id = uid();
-        if (id === "tx" && editing) {
-          d.id = editing;
-          state.tx = state.tx.map((t) =>
-            t.id === editing ? { ...t, ...d } : t,
-          );
-          resetEdit();
-        } else state[id === "tx" ? "tx" : "debts"].push(d);
+        if(id==='tx'&&editing){d.id=editing;state.tx=state.tx.map(t=>t.id===editing?{...t,...d}:t);resetEdit();}else state[id === "tx" ? "tx" : "debts"].push(d);
         e.target.reset();
         e.target.elements.date.value = today();
         save();
@@ -692,8 +486,9 @@
     }
     $("settings").onsubmit = (e) => {
       e.preventDefault();
-      for (let [k, v] of new FormData(e.target)) state[k] = Number(v);
-      save();
+      const next = Object.fromEntries(new FormData(e.target));
+      for (const k of ["cash","principal","interest","reserve"]) { next[k] = moneyValue(next[k]); if (!Number.isSafeInteger(next[k]) || next[k]<0) return alert("Số tiền không hợp lệ"); }
+      Object.assign(state,next); settle(); fill(); save();
     };
     $("export").onclick = () => {
       let a = document.createElement("a");
@@ -738,7 +533,8 @@
         )
           throw Error();
         if (confirm("Thay thế toàn bộ dữ liệu hiện tại?")) {
-          state = x;
+          state = {...fresh(), ...x};
+          settle();
           fill();
           save();
         }
@@ -747,13 +543,25 @@
       }
       e.target.value = "";
     };
+    function moneyValue(v) { return Number(String(v).replace(/[.\sđ₫]/g,"")); }
+    function settle() {
+      if (!state.maturity || state.maturity > today() || !(state.principal + state.interest > 0)) return false;
+      state.cash += state.principal + state.interest;
+      state.principal = 0; state.interest = 0; state.maturity = "";
+      return true;
+    }
+    document.querySelectorAll('input[type="number"]').forEach(el=>{
+      el.type="text"; el.inputMode="numeric";
+      const format=()=>{const digits=el.value.replace(/[^0-9]/g,""); el.value=digits?fmt(Number(digits)):"";};
+      el.addEventListener("input",format); format();
+    });
     fill();
     tab("home");
     render();
     async function loadAccount(session) {
       $("app").classList.add("hidden");
       user = session?.user || null;
-      $("auth").classList.toggle("connected", !!user);
+      $("auth").classList.toggle("connected",!!user);
       resetEdit();
       state = fresh();
       $("login").classList.toggle("hidden", !!user);
@@ -779,12 +587,13 @@
           if (r.error) throw r.error;
           data = r.data;
         }
-        state = data.payload;
+        state = {...fresh(), ...data.payload};
         revision = data.revision;
         fill();
         render();
         $("app").classList.remove("hidden");
         $("status").textContent = "Đã kết nối: " + user.email;
+        if (settle()) { fill(); await save(); }
       } catch (e) {
         $("status").textContent = "Lỗi tải dữ liệu: " + e.message;
       }
@@ -822,6 +631,7 @@
       }
       await loadAccount(null);
     };
+    setInterval(()=>{if(user && !busy && !$("app").classList.contains("hidden") && settle()){fill();save();}}, 30000);
     (async () => {
       try {
         if (
