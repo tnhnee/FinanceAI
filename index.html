@@ -120,7 +120,121 @@
       line-height: 1.5;
     }
     .hidden {
+      display: none !important;
+    }
+
+    body {
+      background: #f5f7f6;
+      color: #18332e;
+    }
+    main {
+      max-width: 760px;
+      padding: 24px 16px 100px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    section,
+    .card {
+      border: 1px solid #e3eae6;
+      box-shadow: 0 3px 12px #18332e06;
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0;
+      background: white;
+      border-top: 1px solid #e3eae6;
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      padding: 8px 4px max(8px, env(safe-area-inset-bottom));
+      z-index: 10;
+    }
+    nav button {
+      flex: 1;
+      max-width: 145px;
+      background: white;
+      font-size: 12px;
+      padding: 12px 3px;
+    }
+    nav button.active {
+      background: #e0f0e8;
+      color: #175b52;
+    }
+    #summary .card:first-child {
+      background: #175b52;
+      color: white;
+      grid-column: 1/-1;
+    }
+    #summary .card:first-child small {
+      color: #d5eee4;
+    }
+    #summary .card {
+      margin: 0;
+    }
+    #summary {
+      margin: 18px 0;
+    }
+    #auth.connected {
+      padding: 8px 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #auth.connected h2 {
       display: none;
+    }
+    #auth.connected p {
+      font-size: 12px;
+      margin: 0;
+    }
+    button {
+      min-height: 42px;
+    }
+    button.del {
+      min-height: 32px;
+    }
+    #tx button[type="submit"],
+    #tx > button {
+      width: 100%;
+    }
+    .bar {
+      height: 9px;
+      background: #e5ece8;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 6px 0 15px;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      background: #36866c;
+    }
+    #history .entry {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 480px) {
+      .num {
+        font-size: 20px;
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #auth .grid {
+        grid-template-columns: 1fr;
+      }
+      .entry .row {
+        gap: 4px;
+      }
+      main {
+        padding-top: 16px;
+      }
     }
   </style>
   <main>
@@ -154,12 +268,29 @@
           <h2>Giao dịch trong tháng</h2>
           <input id="month" type="month" />
           <div id="monthly" class="grid" style="margin-top: 12px"></div>
+          <div id="recent"></div>
+        </section>
+      </div>
+      <div id="ledger" class="hidden">
+        <section>
+          <h2>Lịch sử giao dịch</h2>
+          <input id="search" placeholder="Tìm danh mục hoặc ghi chú" />
+          <p><input id="historyMonth" type="month" /></p>
           <div id="history"></div>
+        </section>
+      </div>
+      <div id="reports" class="hidden">
+        <section>
+          <h2>Báo cáo tháng</h2>
+          <input id="reportMonth" type="month" />
+          <div id="reportTotals" class="grid"></div>
+          <div id="breakdown"></div>
+          <button id="reportCopy">Sao chép báo cáo AI</button>
         </section>
       </div>
       <div id="transactions" class="hidden">
         <section>
-          <h2>Thêm giao dịch</h2>
+          <h2 id="txTitle">Ghi giao dịch</h2>
           <form id="tx">
             <div class="grid">
               <div>
@@ -190,12 +321,22 @@
               </div>
             </div>
             <p><input name="note" placeholder="Ghi chú" /></p>
-            <button>Thêm giao dịch</button>
+            <button type="submit">Lưu giao dịch</button
+            ><button type="button" class="secondary" id="cancelEdit" hidden>
+              Hủy sửa
+            </button>
           </form>
         </section>
       </div>
       <div id="assets" class="hidden">
         <section>
+          <h2>Tài sản</h2>
+          <div class="row">
+            <button class="secondary" onclick="tab('debts')">Khoản nợ</button
+            ><button class="secondary" onclick="tab('simulate')">
+              Mô phỏng mua sắm</button
+            ><button class="secondary" onclick="tab('backup')">Sao lưu</button>
+          </div>
           <h2>Số dư ban đầu và tiết kiệm</h2>
           <p>
             <small
@@ -321,8 +462,10 @@
       revision = 0,
       busy = false;
     const tabs = {
-      home: "Tổng quan",
-      transactions: "Ghi thu chi",
+      home: "Trang chủ",
+      ledger: "Lịch sử",
+      transactions: "+ Ghi chép",
+      reports: "Báo cáo",
       assets: "Tài sản",
       debts: "Khoản nợ",
       simulate: "Mua sắm",
@@ -331,10 +474,13 @@
     let active = "home";
     function tab(k) {
       active = k;
+      $("summary").classList.toggle("hidden", k !== "home");
+      window.scrollTo(0, 0);
       Object.keys(tabs).forEach((t) =>
         $(t).classList.toggle("hidden", t !== k),
       );
       $("nav").innerHTML = Object.entries(tabs)
+        .slice(0, 5)
         .map(
           ([t, n]) =>
             `<button class="${t === k ? "active" : ""}" onclick="tab('${t}')">${n}</button>`,
@@ -403,15 +549,48 @@
           "Chi",
           tx.filter((t) => t.type === "out").reduce((s, t) => s + t.amount, 0),
         );
-      $("history").innerHTML =
-        tx
-          .slice()
-          .sort((a, b) => b.date.localeCompare(a.date))
+      const sorted = (list) =>
+        list.slice().sort((a, b) => b.date.localeCompare(a.date));
+      const entries = (list, actions) =>
+        sorted(list)
           .map(
             (t) =>
-              `<div class="entry"><div><b>${esc(t.category)}</b><br><small>${esc(t.date)} · ${esc(t.note)}</small></div><div class="row"><b class="${t.type === "in" ? "positive" : "negative"}">${t.type === "in" ? "+" : "−"}${fmt(t.amount)}</b><button class="del" onclick="removeTx('${t.id}')">Xóa</button></div></div>`,
+              `<div class="entry"><div><b>${esc(t.category)}</b><br><small>${esc(t.date)} · ${esc(t.note || "")}</small></div><div class="row"><b class="${t.type === "in" ? "positive" : "negative"}">${t.type === "in" ? "+" : "−"}${fmt(t.amount)}</b>${actions ? `<button class="secondary" onclick="editTx('${esc(t.id)}')">Sửa</button><button class="del" onclick="removeTx('${esc(t.id)}')">Xóa</button>` : ""}</div></div>`,
           )
           .join("") || "<p>Chưa có giao dịch.</p>";
+      $("recent").innerHTML = entries(sorted(tx).slice(0, 5), false);
+      const q = $("search").value.toLowerCase();
+      $("history").innerHTML = entries(
+        state.tx.filter(
+          (t) =>
+            t.date.startsWith($("historyMonth").value) &&
+            `${t.category} ${t.note || ""}`.toLowerCase().includes(q),
+        ),
+        true,
+      );
+      const rt = state.tx.filter((t) =>
+          t.date.startsWith($("reportMonth").value),
+        ),
+        inc = rt
+          .filter((t) => t.type === "in")
+          .reduce((a, t) => a + t.amount, 0),
+        out = rt
+          .filter((t) => t.type === "out")
+          .reduce((a, t) => a + t.amount, 0);
+      $("reportTotals").innerHTML =
+        tile("Thu", inc) + tile("Chi", out) + tile("Chênh lệch", inc - out);
+      const groups = new Map();
+      rt.filter((t) => t.type === "out").forEach((t) =>
+        groups.set(t.category, (groups.get(t.category) || 0) + t.amount),
+      );
+      $("breakdown").innerHTML =
+        [...groups]
+          .sort((a, b) => b[1] - a[1])
+          .map(
+            ([k, v]) =>
+              `<div>${esc(k)} · ${fmt(v)} (${Math.round((v / out) * 100)}%)</div><div class="bar"><span style="width:${(v / out) * 100}%"></span></div>`,
+          )
+          .join("") || "<p>Chưa có chi tiêu.</p>";
       $("debtlist").innerHTML =
         state.debts
           .map(
@@ -456,6 +635,38 @@
       for (let k of ["cash", "principal", "interest", "reserve"])
         $("settings").elements[k].value = state[k];
     }
+    let editing = null;
+    function editTx(id) {
+      const t = state.tx.find((t) => t.id === id);
+      if (!t) return;
+      editing = id;
+      const f = $("tx");
+      for (const k of ["type", "amount", "category", "date", "note"]) {
+        if (
+          k === "category" &&
+          ![...f.elements[k].options].some((o) => o.value === t[k])
+        )
+          f.elements[k].add(new Option(t[k], t[k]));
+        f.elements[k].value = t[k] || "";
+      }
+      $("txTitle").textContent = "Sửa giao dịch";
+      $("cancelEdit").hidden = false;
+      tab("transactions");
+    }
+    function resetEdit() {
+      editing = null;
+      $("tx").reset();
+      $("tx").elements.date.value = today();
+      $("txTitle").textContent = "Ghi giao dịch";
+      $("cancelEdit").hidden = true;
+    }
+    $("cancelEdit").onclick = resetEdit;
+    for (const id of ["historyMonth", "reportMonth"]) {
+      $(id).value = today().slice(0, 7);
+      $(id).onchange = render;
+    }
+    $("search").oninput = render;
+    $("reportCopy").onclick = () => $("copy").click();
     $("month").value = today().slice(0, 7);
     $("month").onchange = render;
     $("price").oninput = render;
@@ -466,7 +677,13 @@
         let d = Object.fromEntries(new FormData(e.target));
         d.amount = Number(d.amount);
         d.id = uid();
-        state[id === "tx" ? "tx" : "debts"].push(d);
+        if (id === "tx" && editing) {
+          d.id = editing;
+          state.tx = state.tx.map((t) =>
+            t.id === editing ? { ...t, ...d } : t,
+          );
+          resetEdit();
+        } else state[id === "tx" ? "tx" : "debts"].push(d);
         e.target.reset();
         e.target.elements.date.value = today();
         save();
@@ -536,6 +753,8 @@
     async function loadAccount(session) {
       $("app").classList.add("hidden");
       user = session?.user || null;
+      $("auth").classList.toggle("connected", !!user);
+      resetEdit();
       state = fresh();
       $("login").classList.toggle("hidden", !!user);
       $("logout").classList.toggle("hidden", !user);
