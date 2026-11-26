@@ -373,8 +373,8 @@ body{background:#f5f7f6;color:#18332e}main{max-width:760px;padding:24px 16px 100
     function migrate(x){const v={...fresh(),...x};if(!Array.isArray(x.wallets)||!x.wallets.length){v.wallets=[{id:'main',name:'Tiền chính',purpose:'Dữ liệu cũ',opening:x.cash||0}];}v.tx=v.tx.map(t=>({...t,wallet:t.wallet||v.wallets[0].id}));return v;}
     function balance(id){return (state.wallets.find(w=>w.id===id)?.opening||0)+state.tx.filter(t=>(t.wallet||'main')===id).reduce((s,t)=>s+(t.type==='in'?t.amount:-t.amount),0)+state.transfers.reduce((s,t)=>s+(t.to===id?t.amount:0)-(t.from===id?t.amount:0),0);}
     function totals(){const cash=state.wallets.reduce((s,w)=>s+balance(w.id),0),debt=state.debts.reduce((s,t)=>s+t.amount,0);return {cash,debt,free:cash-debt-state.reserve,projected:cash+state.principal+state.interest-debt-state.reserve};}
-    function walletName(id){return state.wallets.find(w=>w.id===id)?.name||'Tiền chính';}
-    function walletUI(){const opts=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} · ${fmt(balance(w.id))}</option>`).join('');for(const el of [$('tx').elements.wallet,$('settings').elements.maturityWallet,$('transferForm').elements.from,$('transferForm').elements.to]){const old=el.value;el.innerHTML=opts;if(state.wallets.some(w=>w.id===old))el.value=old;} $('walletList').innerHTML=state.wallets.map(w=>`<div class="entry"><div><b>${esc(w.name)}</b><br><small>${esc(w.purpose||'')}</small></div><div class="row"><b>${fmt(balance(w.id))}</b><button class="secondary" onclick="editWallet('${esc(w.id)}')">Sửa</button></div></div>`).join('');$('transferList').innerHTML=state.transfers.slice().reverse().map(t=>`<div class="entry"><small>${esc(walletName(t.from))} → ${esc(walletName(t.to))} · ${esc(t.date)}</small><b>${fmt(t.amount)}</b><button class="del" onclick="undoTransfer('${esc(t.id)}')">Xóa</button></div>`).join('');}
+    function walletName(id){const w=state.wallets.find(w=>w.id===id);return w ? w.name+(w.purpose?.trim()?' ('+w.purpose.trim()+')':'') : 'Tiền chính';}
+    function walletUI(){const opts=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(walletName(w.id))} · ${fmt(balance(w.id))}</option>`).join('');for(const el of [$('tx').elements.wallet,$('settings').elements.maturityWallet,$('transferForm').elements.from,$('transferForm').elements.to]){const old=el.value;el.innerHTML=opts;if(state.wallets.some(w=>w.id===old))el.value=old;} $('walletList').innerHTML=state.wallets.map(w=>`<div class="entry"><div><b>${esc(w.name)}</b><br><small>${esc(w.purpose||'')}</small></div><div class="row"><b>${fmt(balance(w.id))}</b><button class="secondary" onclick="editWallet('${esc(w.id)}')">Sửa</button></div></div>`).join('');$('transferList').innerHTML=state.transfers.slice().reverse().map(t=>`<div class="entry"><small>${esc(walletName(t.from))} → ${esc(walletName(t.to))} · ${esc(t.date)}</small><b>${fmt(t.amount)}</b><button class="del" onclick="undoTransfer('${esc(t.id)}')">Xóa</button></div>`).join('');}
     function editWallet(id){const w=state.wallets.find(w=>w.id===id);const name=prompt('Tên tài khoản',w.name);if(!name?.trim())return;const purpose=prompt('Mục đích',w.purpose||'');if(purpose===null)return;const raw=prompt('Số dư hiện tại (điều chỉnh số dư, không ghi thu chi)',String(balance(id)));if(raw===null)return;const n=moneyValue(raw);if(!Number.isSafeInteger(n)||n<0)return alert('Số dư không hợp lệ');w.opening+=n-balance(id);w.name=name.trim();w.purpose=purpose;save();}
     function undoTransfer(id){if(confirm('Xóa giao dịch chuyển tiền và hoàn lại số dư hai tài khoản?')){state.transfers=state.transfers.filter(t=>t.id!==id);save();}}
     $('walletForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),n=moneyValue(d.amount);if(!d.name.trim()||!Number.isSafeInteger(n)||n<0)return alert('Dữ liệu không hợp lệ');state.wallets.push({id:uid(),name:d.name.trim(),purpose:d.purpose,opening:n});e.target.reset();save();};
@@ -385,7 +385,7 @@ body{background:#f5f7f6;color:#18332e}main{max-width:760px;padding:24px 16px 100
     function render() {
       walletUI(); let { cash, debt, free, projected } = totals();
       $("summary").innerHTML =
-        tile("Tiền chi tiêu", cash) + state.wallets.map(w=>tile(esc(w.name),balance(w.id))).join("") +
+        tile("Tiền chi tiêu", cash) + state.wallets.map(w=>tile(esc(walletName(w.id)),balance(w.id))).join("") +
         tile("Tiết kiệm gốc + lãi", state.principal + state.interest) +
         tile("Nợ chưa trả", debt) +
         tile("Khả dụng hiện tại", free) + tile("Tổng tài sản", cash + state.principal + state.interest) + tile("Còn lại sau khi nhận tiết kiệm và trả nợ", projected);
@@ -403,9 +403,10 @@ body{background:#f5f7f6;color:#18332e}main{max-width:760px;padding:24px 16px 100
       const entries = (list,actions) => sorted(list).map(t=>`<div class="entry"><div><b>${esc(t.category)}</b><br><small>${esc(t.date)} · ${esc(walletName(t.wallet))} · ${esc(t.note||'')}</small></div><div class="row"><b class="${t.type==='in'?'positive':'negative'}">${t.type==='in'?'+':'−'}${fmt(t.amount)}</b>${actions?`<button class="secondary" onclick="editTx('${esc(t.id)}')">Sửa</button><button class="del" onclick="removeTx('${esc(t.id)}')">Xóa</button>`:''}</div></div>`).join('')||'<p>Chưa có giao dịch.</p>';
       $("recent").innerHTML=entries(sorted(tx).slice(0,5),false);
       const q=$("search").value.toLowerCase();
-      $("history").innerHTML=entries(state.tx.filter(t=>t.date.startsWith($("historyMonth").value)&&`${t.category} ${t.note||''}`.toLowerCase().includes(q)),true);
+      $("history").innerHTML=entries(state.tx.filter(t=>t.date.startsWith($("historyMonth").value)&&`${t.category} ${t.note||''} ${walletName(t.wallet)}`.toLowerCase().includes(q)),true);
       const rt=state.tx.filter(t=>t.date.startsWith($("reportMonth").value)), inc=rt.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0), out=rt.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0);
       $("reportTotals").innerHTML=tile('Thu',inc)+tile('Chi',out)+tile('Chênh lệch',inc-out);
+      let wr=$('walletReport');if(!wr){wr=document.createElement('div');wr.id='walletReport';$('reportTotals').after(wr);}wr.innerHTML='<h2>Thu chi theo tài khoản</h2>'+state.wallets.map(w=>{const list=rt.filter(t=>t.wallet===w.id),sum=type=>list.filter(t=>t.type===type).reduce((a,t)=>a+t.amount,0);return `<div class="entry"><div><b>${esc(walletName(w.id))}</b><br><small>Thu: ${fmt(sum('in'))} · Chi: ${fmt(sum('out'))}</small></div></div>`;}).join('');
       const groups=new Map();rt.filter(t=>t.type==='out').forEach(t=>groups.set(t.category,(groups.get(t.category)||0)+t.amount));
       $("breakdown").innerHTML=[...groups].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div>${esc(k)} · ${fmt(v)} (${Math.round(v/out*100)}%)</div><div class="bar"><span style="width:${v/out*100}%"></span></div>`).join('')||'<p>Chưa có chi tiêu.</p>';
       $("debtlist").innerHTML =
@@ -443,7 +444,7 @@ body{background:#f5f7f6;color:#18332e}main{max-width:760px;padding:24px 16px 100
         alert('Nhập số nguyên dương không vượt quá số nợ còn lại.');
         return;
       }
-      const choice=prompt('Chọn tài khoản trả nợ (nhập số):\n'+state.wallets.map((w,i)=>`${i+1}. ${w.name} (${fmt(balance(w.id))})`).join('\n'),'1');if(choice===null)return;const w=state.wallets[Number(choice)-1];if(!w)return alert('Tài khoản không hợp lệ');state.tx.push({id: uid(), date: today(), type: 'out', category: 'Trả nợ', amount, note: t.note,wallet:w.id});
+      const choice=prompt('Chọn tài khoản trả nợ (nhập số):\n'+state.wallets.map((w,i)=>`${i+1}. ${walletName(w.id)} — ${fmt(balance(w.id))}`).join('\n'),'1');if(choice===null)return;const w=state.wallets[Number(choice)-1];if(!w)return alert('Tài khoản không hợp lệ');state.tx.push({id: uid(), date: today(), type: 'out', category: 'Trả nợ', amount, note: t.note,wallet:w.id});
       t.amount -= amount;
       if (t.amount === 0) state.debts = state.debts.filter(d => d.id !== id);
       save();
